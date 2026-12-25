@@ -27,5 +27,11 @@ func Router(app *fiber.App) error {
 	history.Get("/:id", HistoryController.GetHistoryDetail)
 	history.Delete("/:id", HistoryController.DeleteHistory)
 
+	// Profile endpoints
+	profile := protected.Group("/profile")
+	profile.Get("/", ProfileController.GetProfile)
+	profile.Put("/", ProfileController.UpdateProfile)
+	profile.Put("/password", ProfileController.ChangePassword)
+
 	return nil
 }

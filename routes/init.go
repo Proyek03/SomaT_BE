@@ -12,6 +12,7 @@ var (
 	AuthController       *public.AuthController
 	PredictionController *protected.PredictionController
 	HistoryController    *protected.HistoryController
+	ProfileController    *protected.ProfileController
 )
 
 func Init(db *gorm.DB) {
@@ -21,4 +22,5 @@ func Init(db *gorm.DB) {
 	AuthController = public.NewAuthController(uRepo)
 	PredictionController = protected.NewPredictionController(pRepo)
 	HistoryController = protected.NewHistoryController(pRepo)
+	ProfileController = protected.NewProfileController(uRepo, pRepo)
 }

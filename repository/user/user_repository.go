@@ -25,3 +25,7 @@ func (r *Repository) FindByID(id uint) (*model.User, error) {
 	}
 	return &user, nil
 }
+
+func (r *Repository) Update(user *model.User) error {
+	return r.db.Save(user).Error
+}
